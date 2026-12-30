@@ -1,6 +1,6 @@
 # Changelog | MysteryTheater.org
 
-## [unreleased]
+## [2.4.5] - 2026-12-30 04:27PM
 
 ### Changed
 
