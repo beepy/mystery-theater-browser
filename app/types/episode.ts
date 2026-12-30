@@ -1,17 +1,18 @@
-// necessary?
-// import type { MarkdownParsedContent } from '@nuxt/content/dist/runtime/types';
-export interface EpisodeUrl {
-  url: string;
-  source: string; // slug of an entry in data/sources
-  quality?: number;
-}
+import type { EpisodesCollectionItem } from '@nuxt/content';
 
-export interface EpisodeArtist {
-  id: number;
-  name: string;
-}
+// the shape of an episode is defined by the schema in content.config.ts
+export type Episode = EpisodesCollectionItem;
 
-// an EpisodeUrl resolved against data/sources, ready for display
+// the parts of an episode needed to list it
+export type EpisodeSummary = Pick<
+  Episode,
+  'number' | 'title' | 'date' | 'tags' | 'actors' | 'body'
+>;
+
+// an entry in the search index, served by server/routes/search.json.ts
+export type SearchableEpisode = EpisodeSummary & { searchable: string };
+
+// an episode's url resolved against data/sources, ready for display
 export interface UrlInfo {
   url: string;
   quality: number;
@@ -19,23 +20,4 @@ export interface UrlInfo {
   source: string;
   sourceLink: string;
   filename: string;
-}
-
-export interface Episode {
-  /* extends MarkdownParsedContent */ title?: string;
-  description?: string;
-  date?: string;
-  id?: string | number;
-  urls?: EpisodeUrl[];
-  audioQuality?: number;
-  tags?: string[] | null;
-  multipart?: number;
-  actors?: EpisodeArtist[];
-  actorIds?: number[];
-  writers?: EpisodeArtist[];
-  writerIds?: number[];
-  // searchable?: string;
-  _searchable?: string;
-  descriptionSource?: string;
-  notes?: string | null;
 }

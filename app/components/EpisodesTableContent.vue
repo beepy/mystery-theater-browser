@@ -2,17 +2,17 @@
   <div>
     <NuxtLink
       v-for="episode in episodes"
-      :key="episode.id"
+      :key="episode.number"
       v-shared-element="{
-        id: episode.id,
+        id: episode.number,
         role: 'container',
         type: 'episode',
       }"
-      :to="'/episode/' + episode.id"
+      :to="'/episode/' + episode.number"
       class="grid grid-cols-12 bg-white hover:bg-gray-50 row"
       :depth="2"
       nav-tag="episode"
-      :index="episode.id"
+      :index="episode.number"
     >
       <div class="order-1 col-span-8 md:col-span-4 px-6 py-4">
         <span class="block font-bold">
@@ -45,33 +45,14 @@
         <div class="text-xs text-center mb-2">
           {{ episode.date }}
         </div>
-        <EpisodeNumber :n="episode.id || 0" />
+        <EpisodeNumber :n="episode.number" />
       </div>
     </NuxtLink>
   </div>
 </template>
 
 <script setup lang="ts">
-import { type Episode } from '@/types/episode';
-// import { type Episode } from '@/types/foo';
-// import type { MarkdownParsedContent } from '@nuxt/content/dist/runtime/types';
-// interface Episode extends MarkdownParsedContent {
-//   title?: string;
-//   date?: string;
-//   id?: string | number;
-//   urls?: { url?: string; source?: string; quality?: number }[];
-//   audioQuality?: number;
-//   tags?: string[];
-//   multipart?: number;
-//   actors?: { id?: number; name?: string }[];
-//   actorIds?: number[];
-//   writers?: { id?: number; name?: string }[];
-//   writerIds?: number[];
-//   // searchable?: string;
-//   _searchable?: string;
-//   descriptionSource?: string;
-//   notes?: string;
-// }
+import type { EpisodeSummary } from '@/types/episode';
 
 const props = withDefaults(
   defineProps<{
@@ -89,21 +70,21 @@ const searchStore = useSearchStore();
 
 const { data: episodes, refresh: refreshEpisodes } = await useAsyncData(
   `episodes-index-${props.page}-${props.terms}`,
-  () => {
+  async (): Promise<EpisodeSummary[]> => {
+    const i = (props.page - 1) * 10;
     if (props.isSearching) {
-      return searchStore.getMatchedEpisodes().then((d) => {
-        const i = (props.page - 1) * 10;
-        return d.slice(i, i + 10);
-      });
+      return (await searchStore.getMatchedEpisodes()).slice(i, i + 10);
+    } else if (searchStore.episodes.length > 0) {
+      // e.g. a search was cleared; querying the collection here would make the
+      // browser download the entire database
+      return searchStore.episodes.slice(i, i + 10);
     } else {
-      return queryContent<Episode>('episodes')
-        .sort({ id: 1, $numeric: true })
-        .skip((props.page - 1) * 10)
+      return queryCollection('episodes')
+        .select('number', 'title', 'date', 'tags', 'actors', 'body')
+        .order('number', 'ASC')
+        .skip(i)
         .limit(10)
-        .find()
-        .then((d) => {
-          return d;
-        });
+        .all();
     }
   },
 );

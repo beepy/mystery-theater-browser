@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="episode"
-    v-relative-slide="{ type: 'episode', value: episode.id }"
+    v-relative-slide="{ type: 'episode', value: episode.number }"
     class="xabsolute-on-leave"
   >
     <div class="align-middle inline-block min-w-full pointer-events-none">
@@ -11,7 +11,7 @@
         >
           <div class="flex max-w-5xl mx-auto">
             <NuxtLink
-              v-if="episode.id !== 1"
+              v-if="episode.number !== 1"
               :to="'/episode/' + (slugIndex - 1)"
               :index="slugIndex - 1"
               nav-tag="episode"
@@ -23,7 +23,7 @@
             </NuxtLink>
             <div class="flex-grow" />
             <NuxtLink
-              v-if="episode.id !== 1399"
+              v-if="episode.number !== 1399"
               :to="'/episode/' + (slugIndex + 1)"
               :index="slugIndex + 1"
               nav-tag="episode"
@@ -40,7 +40,7 @@
     <div class="md:container lg:max-w-4xl mx-auto xtransitionable">
       <div
         v-shared-element="{
-          id: episode.id,
+          id: episode.number,
           role: 'container',
           type: 'episode',
         }"
@@ -54,7 +54,7 @@
             <div class="col-span-3 pl-4 pr-6">
               <h1
                 v-shared-element="{
-                  id: episode.id,
+                  id: episode.number,
                   role: 'title',
                   type: 'episode',
                 }"
@@ -65,7 +65,7 @@
             </div>
             <div class="pr-4 text-right">
               <p class="text-xs mb-2">{{ episode.date }}</p>
-              <EpisodeNumber :n="episode.id ?? slugIndex" />
+              <EpisodeNumber :n="episode.number" />
             </div>
           </div>
           <div class="grid grid-cols-4 gap-6 my-6">
@@ -138,7 +138,7 @@
                 <a
                   :href="
                     'http://www.nettally.com/keith.flowers/biblio/' +
-                    String(episode.id).padStart(4, '0') +
+                    String(episode.number).padStart(4, '0') +
                     '.htm'
                   "
                   target="_blank"
@@ -189,7 +189,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import type { Episode, UrlInfo } from '~/types/episode';
+import type { UrlInfo } from '~/types/episode';
 
 import { useNavStore } from '~/stores/NavStore';
 
@@ -208,7 +208,9 @@ const showAllDownloads = ref(false);
 const { data: episode } = await useAsyncData(
   `episode-${route.params.slug}`,
   () => {
-    return queryContent<Episode>(`episodes/${route.params.slug}`).findOne();
+    return queryCollection('episodes')
+      .path(`/episodes/${route.params.slug}`)
+      .first();
   },
 );
 
@@ -244,7 +246,7 @@ const links = computed((): UrlInfo[] => {
         source: source[i] ?? 'Unknown source',
         sourceLink: sourceLink[i] ?? 'missing source',
         filename:
-          String(episode.value?.id).padStart(4, '0') +
+          String(episode.value?.number).padStart(4, '0') +
           ' ' +
           episode.value?.title +
           ' (' +

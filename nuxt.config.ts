@@ -3,11 +3,6 @@
 import svgLoader from 'vite-svg-loader';
 
 export default defineNuxtConfig({
-  // Without this, `nuxt build` moves its build directory into node_modules/.cache
-  // whenever .nuxt already exists. Nitro's storage ignores node_modules, so
-  // @nuxt/content v2's documents get left out and pages render empty.
-  buildDir: '.nuxt',
-
   app: {
     // pageTransition: { name: 'page', mode: 'out-in' },
     // pageTransition: useContextualTransition(),
@@ -30,6 +25,23 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     'vue-contextual-transition/nuxt',
   ],
+
+  content: {
+    experimental: { sqliteConnector: 'native' },
+  },
+
+  hooks: {
+    'content:file:afterParse'({ content, collection }) {
+      // see content.config.ts
+      if (collection.name === 'episodes' || collection.name === 'artists') {
+        content.number = Number(String(content.stem).split('/').pop());
+      }
+    },
+  },
+
+  nitro: {
+    prerender: { routes: ['/search.json'] },
+  },
 
   css: ['~/assets/scss/app.scss'],
 

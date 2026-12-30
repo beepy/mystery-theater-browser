@@ -3,29 +3,27 @@
     <div
       class="max-w-4xl mx-auto bg-white p-8 md:rounded-lg shadow overflow-hidden"
     >
-      <ContentRendererMarkdown
-        v-if="pageWithValues"
+      <ContentRenderer
+        v-if="page"
         class="nuxt-content"
-        :value="pageWithValues"
+        :value="page"
+        :data="progress"
       />
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-const { data: completedPages } = await useAsyncData('about-completed', () =>
-  queryContent('episodes')
-    .where({ descriptionSource: 'nrl' })
-    .only(['id'])
-    .find(),
+const { data: completed } = await useAsyncData('about-completed', () =>
+  queryCollection('episodes').where('descriptionSource', '=', 'nrl').count(),
 );
-const complete = computed(() => completedPages.value?.length || 0);
+const complete = computed(() => completed.value ?? 0);
 const percent = computed(
   () => Math.floor((complete.value / 1399.0) * 1000) / 10,
 );
 
 const { data: page } = await useAsyncData('about', () =>
-  queryContent('about').findOne(),
+  queryCollection('pages').path('/about').first(),
 );
 
 const timeToComplete = computed(() => {
@@ -43,19 +41,12 @@ const completeDate = computed(() => {
   return `${month}, ${then.getFullYear()}`;
 });
 
-const pageWithValues = computed(() => {
-  if (!page.value) {
-    return page.value;
-  } else {
-    return {
-      ...page.value,
-      complete: complete.value,
-      percent: percent.value,
-      timeToComplete: timeToComplete.value,
-      completeDate: completeDate.value,
-    };
-  }
-});
+// values for the {{bindings}} in about.md
+const progress = computed(() => ({
+  complete: complete.value,
+  percent: percent.value,
+  completeDate: completeDate.value,
+}));
 useHead({
   title: 'About',
 });

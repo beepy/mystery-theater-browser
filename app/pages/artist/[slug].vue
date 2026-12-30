@@ -3,7 +3,7 @@
     <div class="max-w-4xl mx-auto px-4 py-8 bg-white md:rounded-lg">
       <h1
         v-shared-element="{
-          id: artist?.id,
+          id: artist?.number,
           role: 'name',
           type: 'artist',
         }"
@@ -91,7 +91,7 @@ const id = parseInt((Array.isArray(slug) ? slug[0] : slug) ?? '', 10);
 const episodeProperties = ['id', 'title'];
 
 const { data: artist } = await useAsyncData(`artist-${id}`, () =>
-  queryContent(`artists/${slug}`).findOne(),
+  queryCollection('artists').path(`/artists/${slug}`).first(),
 );
 
 const actor = computed(() => artist.value?.actor ?? []);

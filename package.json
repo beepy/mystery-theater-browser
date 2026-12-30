@@ -18,7 +18,7 @@
     "vue-contextual-transition": "^0.2.0"
   },
   "devDependencies": {
-    "@nuxt/content": "^2.13.2",
+    "@nuxt/content": "^3.17.1",
     "@nuxt/image": "^1.7.0",
     "@nuxtjs/tailwindcss": "^6.6.6",
     "@types/lodash.debounce": "^4.0.7",
