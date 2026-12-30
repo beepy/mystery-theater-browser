@@ -51,11 +51,12 @@
 </template>
 <script lang="ts" setup>
 import axios from 'axios';
+import type { Episode, UrlInfo } from '@/types/episode';
 import DownloadIcon from '@/assets/svg/downloadIcon.svg';
 
 const props = defineProps<{
-  url: any;
-  episode: any;
+  url: UrlInfo;
+  episode: Episode;
 }>();
 
 const directLinkOnly = computed(() => {

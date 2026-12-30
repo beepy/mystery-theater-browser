@@ -189,7 +189,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { type Episode } from '~/types/episode';
+import type { Episode, UrlInfo } from '~/types/episode';
 
 import { useNavStore } from '~/stores/NavStore';
 
@@ -198,15 +198,6 @@ import allSources from '~/data/sources';
 import EpisodeNumber from '@/components/EpisodeNumber.vue';
 import NextIcon from '@/assets/svg/nextIcon.svg';
 import PreviousIcon from '@/assets/svg/previousIcon.svg';
-
-type UrlInfo = {
-  url: string;
-  quality: number;
-  sourceTag: string;
-  source: string;
-  sourceLink: string;
-  filename: string;
-};
 
 const route = useRoute();
 const navStore = useNavStore();
@@ -232,7 +223,7 @@ const links = computed((): UrlInfo[] => {
 
   // first we map them
   if (episode.value?.urls) {
-    const urls = episode.value.urls.map((u: any) => {
+    const urls = episode.value.urls.map((u) => {
       let i = quality.indexOf(u.source);
       let q = i;
       let cleanUrlFile = u.url.substring(u.url.lastIndexOf('/') + 1);
@@ -243,7 +234,7 @@ const links = computed((): UrlInfo[] => {
         i = 10;
         q = 3;
       }
-      if (u.quality && parseInt(u.quality, 10) > 0) {
+      if (u.quality && u.quality > 0) {
         q = 2;
       }
       const urlInfo: UrlInfo = {

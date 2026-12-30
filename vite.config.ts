@@ -1,3 +1,6 @@
+// Vite+ (vp) config only. Nuxt ignores this file and warns about it (NUXT_B5004);
+// that's expected. Vite settings for the app belong in nuxt.config.ts.
+
 import { defineConfig } from 'vite-plus';
 
 // export default defineConfig({
