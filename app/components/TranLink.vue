@@ -1,16 +1,16 @@
 <template>
   <NuxtLink v-slot="{ navigate, href, route }" :to="to" custom>
     <a
-      :href="href"
+      :href="href ?? undefined"
       v-bind="$attrs"
-      @click.prevent="beforeClick(navigate, route)"
+      @click.prevent="beforeClick(navigate, route?.path)"
     >
       <slot />
     </a>
   </NuxtLink>
 </template>
 <script setup lang="ts">
-import type { RouteLocationNormalized } from 'vue-router';
+import type { RouteLocationRaw } from 'vue-router';
 import { storeToRefs } from 'pinia';
 
 import { useNavStore } from '~/stores/NavStore';
@@ -21,7 +21,7 @@ const { navTo } = storeToRefs(store);
 
 const props = withDefaults(
   defineProps<{
-    to: RouteLocationNormalized | string;
+    to: RouteLocationRaw;
     navTag: string;
     depth?: number;
     index?: number | string;
@@ -45,17 +45,17 @@ const indexValue = computed((): number | undefined => {
   return undefined;
 });
 
-const beforeClick = (f: Function, r: RouteLocationNormalized) => {
+const beforeClick = (navigate: () => unknown, path: string | undefined) => {
   store.$patch({
     navFrom: { ...navTo.value },
     navTo: {
       tag: props.navTag,
       depth: props.depth,
       index: indexValue.value,
-      path: r.path,
+      path,
     },
   });
-  f(r);
+  navigate();
 };
 </script>
 

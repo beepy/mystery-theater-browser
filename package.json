@@ -8,6 +8,7 @@
     "postinstall": "nuxt prepare",
     "lint": "vp lint .",
     "lint:fix": "vp lint . --fix",
+    "typecheck": "nuxt typecheck",
     "prepare": "vp config"
   },
   "dependencies": {
@@ -29,7 +30,8 @@
     "sass-loader": "^13.2.2",
     "typescript": "^5.0.4",
     "vite-plus": "0.2.7",
-    "vite-svg-loader": "^4.0.0"
+    "vite-svg-loader": "^4.0.0",
+    "vue-tsc": "^3.4.5"
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@0.2.7"

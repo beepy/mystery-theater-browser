@@ -65,7 +65,7 @@
             </div>
             <div class="pr-4 text-right">
               <p class="text-xs mb-2">{{ episode.date }}</p>
-              <EpisodeNumber :n="episode.id" />
+              <EpisodeNumber :n="episode.id ?? slugIndex" />
             </div>
           </div>
           <div class="grid grid-cols-4 gap-6 my-6">
@@ -154,7 +154,7 @@
               This episode has not been reviewed for recording quality.
             </div>
             <DownloadOptions
-              v-if="!showAllDownloads"
+              v-if="!showAllDownloads && links[0]"
               :key="links[0].url"
               :url="links[0]"
               :episode="episode"
@@ -250,7 +250,7 @@ const links = computed((): UrlInfo[] => {
         url: u.url,
         quality: q,
         sourceTag: u.source,
-        source: source[i],
+        source: source[i] ?? 'Unknown source',
         sourceLink: sourceLink[i] ?? 'missing source',
         filename:
           String(episode.value?.id).padStart(4, '0') +

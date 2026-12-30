@@ -87,8 +87,7 @@
 // const navStore = useNavStore();
 const route = useRoute();
 const slug = route.params.slug;
-const id =
-  typeof slug === 'string' ? parseInt(slug, 10) : parseInt(slug[0], 10);
+const id = parseInt((Array.isArray(slug) ? slug[0] : slug) ?? '', 10);
 const episodeProperties = ['id', 'title'];
 
 const { data: artist } = await useAsyncData(`artist-${id}`, () =>

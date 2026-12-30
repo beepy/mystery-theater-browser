@@ -27,7 +27,10 @@
 import { storeToRefs } from 'pinia';
 // import filesize from 'filesize'
 
-import { DownloadQueueItem, useDownloadStore } from '@/stores/DownloadStore';
+import {
+  type DownloadQueueItem,
+  useDownloadStore,
+} from '@/stores/DownloadStore';
 
 const downloadStore = useDownloadStore();
 

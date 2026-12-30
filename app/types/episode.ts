@@ -2,6 +2,7 @@
 // import type { MarkdownParsedContent } from '@nuxt/content/dist/runtime/types';
 export interface Episode {
   /* extends MarkdownParsedContent */ title?: string;
+  description?: string;
   date?: string;
   id?: string | number;
   urls?: { url?: string; source?: string; quality?: number }[];

@@ -9,7 +9,9 @@
         v-if="!episodes || episodes.length > 0"
         :key="tableKey"
         ref="episodesTable"
-        :episodes="episodes"
+        :page="currentPageNumber"
+        :is-searching="(searchTerms?.length ?? 0) > 2"
+        :terms="searchTerms"
         :empty-height="height"
         @update-height="updateHeight"
       />

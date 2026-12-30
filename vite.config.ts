@@ -15,6 +15,9 @@ import { defineConfig } from 'vite-plus';
 export default defineConfig({
   staged: {
     '*': 'vp check --fix',
+    // vp check doesn't type-check .vue files; this covers the whole project,
+    // so it's a function to keep staged filenames from being appended
+    '*.{ts,vue}': () => 'vp run typecheck',
   },
   fmt: {
     singleQuote: true,
