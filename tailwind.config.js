@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   variants: {
     extend: {
       textDecoration: ['focus-visible'],

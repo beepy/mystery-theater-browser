@@ -1,5 +1,11 @@
 # Changelog | MysteryTheater.org
 
+## [unreleased]
+
+### Changed
+
+- Updated to Nuxt 4, vite+ 1.12.0
+
 ## [2.4.4] - 2026-08-05 08:55AM
 
 ### Added

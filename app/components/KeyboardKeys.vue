@@ -43,12 +43,10 @@ const keyGroups = computed((): string[][] => {
     left: 0.4em;
     right: 0.4em;
   }
-  border: {
-    top: 1px solid rgba(255, 255, 255, 0.35);
-    right: 1px solid rgba(0, 0, 0, 0.1);
-    bottom: 1px solid rgba(0, 0, 0, 0.15);
-    left: 1px solid rgba(255, 255, 255, 0.25);
-  }
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
   + .keyboard-key {
     margin-left: 0.25em;
   }
