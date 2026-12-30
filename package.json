@@ -13,8 +13,8 @@
     "prepare": "vp config"
   },
   "dependencies": {
-    "@pinia/nuxt": "^0.5.2",
-    "pinia": "^2.0.35",
+    "@pinia/nuxt": "^1.0.4",
+    "pinia": "^4.1.1",
     "vue-contextual-transition": "^0.2.0"
   },
   "devDependencies": {

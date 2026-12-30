@@ -4,7 +4,7 @@
 
 ### Changed
 
-- Updated to Nuxt 4, vite+ 1.12.0
+- Updated to Nuxt 4, vite+ 1.12.0, Nuxt Content 3, pinia 4
 
 ## [2.4.4] - 2026-08-05 08:55AM
 
